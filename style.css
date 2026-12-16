@@ -1,0 +1,326 @@
+@font-face {
+    font-family: "Site Segoe";
+    src: url("./fonts/SEGOEUI.TTF") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Site Segoe";
+    src: url("./fonts/SEGOEUIB.TTF") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Site Segoe";
+    src: url("./fonts/SEGUISB.TTF") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Microsoft.com Palette */
+:root {
+    --blue: #0067b8;
+    --blue-hover: #005da6;
+    --blue-press: #004e8c;
+    --blue-highlight: rgba(0, 103, 184, 0.35);
+
+    --text: #1a1a1a;
+    --muted: #616161;
+
+    --background: #ffffff;
+    --gray: #f2f2f2;
+    --banner-gray: #737373;
+    --white: #ffffff;
+
+    --border: #e6e6e6;
+    --border-strong: #8a8a8a;
+    --focus: #1a1a1a;
+
+    /* Static Tile Colors */
+    --tile-win11: #32465a;
+    --tile-win10: #0067b8;
+    --tile-win8: #008272;
+    --tile-win7: #5c2d91;
+
+    --icons: "Segoe MDL2 Assets Site", "Segoe MDL2 Assets", "Segoe Fluent Icons";
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Site Segoe", "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--blue);
+}
+
+a:hover {
+    color: var(--blue-hover);
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* =========================
+   GLOBAL NAV
+   ========================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    width: min(1260px, calc(100% - 48px));
+    height: 54px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand:hover {
+    color: var(--text);
+}
+
+.brand-logo {
+    height: 23px;
+    width: auto;
+    display: block;
+}
+
+.brand-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--text);
+}
+
+.brand-name {
+    font-family: "Segoe UI", "Site Segoe", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.brand-name:hover {
+    text-decoration: underline solid 2px;
+    text-underline-offset: 4px;
+}
+
+.topbar-links {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topbar-links a {
+    display: block;
+    padding: 15px 12px;
+    color: var(--text);
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.topbar-links a:hover {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+
+main {
+    width: min(1260px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.projects-section {
+    padding: 24px 0 64px;
+}
+
+/* Grey Banner Header ("Windows") */
+.section-heading {
+    background: var(--banner-gray);
+    color: var(--white);
+    padding: 4px 20px;
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.section-heading h1 {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+
+/* =========================
+   WINDOWS PRODUCT TILES
+   ========================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.project-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    background-color: var(--tile-win10);
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 10px 14px;
+    min-height: 175px;
+}
+
+/* Static color classes */
+.project-tile.win11 { background-color: var(--tile-win11); }
+.project-tile.win10 { background-color: var(--tile-win10); }
+.project-tile.win8  { background-color: var(--tile-win8); }
+.project-tile.win7  { background-color: var(--tile-win7); }
+
+/* Transparent blue overlay on top of everything (tile, image, and text) */
+.project-tile:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--blue-highlight);
+    pointer-events: none;
+}
+
+.project-tile:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.project-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: auto;
+    max-width: 66%;
+    height: 106px;
+    object-fit: contain;
+    object-position: left top;
+    margin: 0;
+}
+
+.project-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: var(--white);
+    font-family: "Segoe UI Semibold", "Site Segoe", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+footer {
+    background: var(--gray);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-inner {
+    width: min(1260px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 36px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar-links {
+        display: none;
+    }
+
+    .section-heading {
+        margin-bottom: 24px;
+        padding: 4px 14px;
+    }
+
+    .section-heading h1 {
+        font-size: 32px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
